@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة لغتي: ثاني متوسط</title>
+<meta name="claude:search" content="صفحة مراجعة للغة العربية للصف الثاني المتوسط. فيها شرح وملخص للدروس واختبار متنوع يحسب الإجابات الصحيحة.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef5f8;--card:#fff;--ink:#14324a;--line:#c5dbe6;--main:#17648c;--on:#fff;--ok:#1d7a4f;--no:#b3261e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1d29;--card:#162b3b;--ink:#e5f1f7;--line:#2d4a5f;--main:#7cc4e8;--on:#0e1d29;--ok:#6fd3a0;--no:#ff9b92}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1d29;--card:#162b3b;--ink:#e5f1f7;--line:#2d4a5f;--main:#7cc4e8;--on:#0e1d29;--ok:#6fd3a0;--no:#ff9b92}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 Tajawal,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}
+h1{font:700 2.2rem/1.5 'Aref Ruqaa',serif;margin:8px 0;color:var(--main)}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 14px}
+button{cursor:pointer}button.on{background:var(--main);border-color:var(--main);color:var(--on)}
+nav{display:flex;gap:8px;margin-bottom:16px}nav button{flex:1}
+details,.box{background:var(--card);border-right:5px solid var(--main);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+.opt{display:block;width:100%;text-align:right;margin:8px 0}
+.opt.r,.r{border-color:var(--ok);color:var(--ok)}.opt.w,.w{border-color:var(--no);color:var(--no)}
+input,select{width:100%;margin-bottom:8px}
+</style></head><body><main>
+<h1>مراجعة لغتي</h1><p id="stat"></p>
+<nav><button id="n0">الشرح</button><button id="n1">الملخص</button><button id="n2">الاختبار</button></nav>
+<div id="view"></div>
+</main><script>
+// [اسم, ملخص, شرح, أسئلة]  السؤال: [نص, الصحيح, خطأ...] | [نص, true/false] | [نص, "=جواب"]
+const L=[
+["النفي","لم، لن: للفعلية. ليس: للاسمية. ما، لا: للاثنتين.",["لم تنفي المضارع في الماضي وتجزمه: لم يخرجْ.","لن تنفي المستقبل وتنصبه: لن يخرجَ.","ليس ترفع الاسم وتنصب الخبر: ليس الطالبُ كسولًا."],[["أداة تدخل على الاسمية والفعلية:","ما","لم","لن"],["(ما نجح الكسولُ) جملة:","فعلية منفية","اسمية منفية","فعلية مثبتة"],["انفِ: الطالبُ كسولٌ (اكتب الجملة بـ ليس)","=ليس الطالب كسولا"],["(لن) تنفي الجملة الفعلية.",true]]],
+["التوكيد","لفظي: تكرار اللفظ. معنوي: نفس، عين، كل، جميع، كلا، كلتا + ضمير.",["اللفظي يكرر اسمًا أو فعلًا أو حرفًا أو جملة: الصدقُ الصدقُ منجاة.","المعنوي يتبع المؤكَّد في إعرابه: قابلت المعلمَينِ كليهما."],[["(الصدقُ الصدقُ منجاة) الثانية:","توكيد لفظي","توكيد معنوي","خبر"],["قابلتُ المعلمَينِ ...","كليهما","كلاهما","كلتيهما"],["(حضر الطلابُ كلُّهم) توكيد معنوي.",true],["(ليت الجنديَّ يحمي يحمي نفسَه) فيها:","تمنٍّ وتوكيد لفظي","تمنٍّ فقط","توكيد معنوي فقط"]]],
+["الظرف","زمان: متى؟ مكان: أين؟ وكلاهما منصوب غالبًا.",["ظرف الزمان: صباحًا، اليوم، قبل، بعد. و(أمسِ) مبني.","ظرف المكان: فوق، تحت، أمام، بين.","إذا لم يدل على وقت الحدث يعرب حسب موقعه: اليومُ شديدُ الحر (مبتدأ)."],[["(تسير القاطرة فوقَ السكك) فوق:","ظرف مكان منصوب","ظرف زمان منصوب","فاعل"],["(اليومُ أربعٌ وعشرون ساعة) اليوم:","مبتدأ","ظرف زمان","ظرف مكان"],["(أمسِ) من ظروف الزمان المبنية.",true]]],
+["الأسماء الخمسة","أب، أخ، حم، فو، ذو: بالواو رفعًا، وبالألف نصبًا، وبالياء جرًّا.",["الشروط: مفردة، مضافة، لغير ياء المتكلم.","جاء أبوك، رأيت أباك، مررت بأبيك."],[["إنَّ ... الخلقِ محبوب","ذا","ذو","ذي"],["مررتُ بـ...","أخيك","أخوك","أخاك"],["(أخي) تعرب إعراب الأسماء الخمسة.",false]]],
+["الصحيح والمعتل","الصحيح: سالم، مهموز، مضعّف. المعتل: مثال، أجوف، ناقص.",["المثال أوله علة (وقف)، والأجوف وسطه (قال)، والناقص آخره (رمى).","المهموز فيه همزة (أخذ)، والمضعف مثل (مدَّ، زلزل)، والسالم مثل (كتب)."],[["(وقف) فعل:","معتل مثال","معتل أجوف","صحيح سالم"],["(زلزل) فعل:","مضعف رباعي","مضعف ثلاثي","صحيح سالم"],["(يسمو) فعل:","معتل ناقص","معتل أجوف","مهموز"],["(وجد) صحيح سالم.",false]]],
+["الفاعل ونائبه والمفعول","الفاعل ونائبه مرفوعان، والمفعول به منصوب.",["علامات الرفع: الضمة، الألف للمثنى، الواو لجمع المذكر السالم والأسماء الخمسة.","علامات النصب: الفتحة، الياء للمثنى والجمع، الألف للخمسة، الكسرة لجمع المؤنث السالم.","الفاعل اسم ظاهر أو ضمير متصل أو مستتر.","المبني للمجهول: الماضي يضم أوله ويكسر ما قبل آخره (كُتِبَ)، والمضارع يضم أوله ويفتح ما قبل آخره (يُكتَبُ)."],[["(يُعرَف الصادقون) علامة رفع نائب الفاعل:","الواو","الضمة","الألف"],["(أظهر التاريخ لمحاتٍ) علامة النصب:","الكسرة","الفتحة","الياء"],["ابنِ للمجهول: عالج الطبيبُ المريضَ","=عولج المريض"],["(العمالُ نظفوا الساحة) الفاعل:","واو الجماعة","العمالُ","الساحة"],["(اشترى الطفلُ لعبةً) الفعل:","متعدٍّ","لازم","أمر"]]],
+["الهمزة","المتوسطة: الأقوى (الكسرة ثم الضمة ثم الفتحة ثم السكون). المتطرفة: حسب حركة ما قبلها.",["الياء تناسب الكسرة، والواو الضمة، والألف الفتحة.","المتطرفة بعد ساكن على السطر: دفْء، جزْء.","المفتوحة بعد ألف على السطر: قراءة. وبعد ياء ساكنة على الياء: بيئة."],[["همزة متوسطة مفتوحة بعد ألف مد تكتب:","على السطر","على الألف","على الواو"],["اكتب الصحيح: تَـ فَ ا ءَ ل","=تفاءل"],["اكتب جمع (مسألة)","=مسائل"],["الرسم الصحيح:","تباطُؤ","تباطُئ","تباطُأ"]]],
+["تنوين النصب","تضاف ألف، إلا مع التاء المربوطة، والهمزة على ألف، والهمزة بعد ألف.",["لا ألف: عمامةً، نبأً، رداءً.","نضيف ألفًا: جائعًا، جزءًا، دفئًا، قارئًا."],[["نوّن نصبًا: رداء","=رداء"],["نوّن نصبًا: جزء","=جزءا"],["تنوين (جزاء) نصبًا: جزاءًا.",false]]],
+["خط الرقعة والتعبير","الرقعة: خط سريع قليل التشكيل. القصة: بداية وعقدة ونهاية.",["السين تكتب مسننة أو ممتدة، وللياء آخر الكلمة شكلان.","إكمال القصة: اربط الأحداث، صف، استخدم الحوار، واختم بنهاية مناسبة.","من سرد إلى حوار: (قال المعلم: ...) مع النقطتين وعلامة الاستفهام.","من حوار إلى سرد: استخدم الغائب وأدوات الربط (ثم، فـ، لأن)."],[["حرف السين في الرقعة يكتب مسننًا أو ممتدًا.",true],["قبل كلام المتحدث في الحوار نضع:",":","؟","!"]]],
+["الفهم القرائي","حدد الفكرة، ثم ابحث عن الجواب في الفقرة نفسها.",["نصوص المذكرة: الصدق (قولًا وفعلًا ونية)، التسامح (قوة لا ضعف)، البطالة (انخفاض الدخل وحلها التدريب والاستثمار)."],[["الصدق في النص يشمل:","القول والفعل والنية","الكلام فقط","النية فقط"],["غياب التسامح يؤدي إلى:","تفكك الروابط","التعاون","ازدهار المجتمع"],["تنشأ البطالة عندما:","لا يجد القادرون على العمل فرصًا","يزيد الإنتاج","يزداد الإنفاق"]]]
+];
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.replace(/[\u064B-\u0652\u0640.،]/g,'').replace(/\s+/g,' ').trim();
+let T={r:0,n:0};try{T=JSON.parse(localStorage.getItem('score'))||T}catch(e){}
+const stat=()=>$('stat').textContent=`مجموع إجاباتك الصحيحة: ${T.r} من ${T.n}`;
+function tab(k){[0,1,2].forEach(i=>$('n'+i).className=i==k?'on':'');const v=$('view');v.textContent='';
+ if(k==2)return menu();
+ L.forEach(l=>{if(k){const d=el('div',null,'box');d.append(el('b',l[0]),el('div',l[1]));v.append(d)}
+ else{const d=el('details');d.append(el('summary',l[0]));l[2].forEach(p=>d.append(el('p',p)));v.append(d)}})}
+function menu(){const v=$('view');v.textContent='';
+ const s=el('select'),t=el('select');s.ariaLabel='الدرس';t.ariaLabel='نوع الأسئلة';
+ ['كل الدروس',...L.map(l=>l[0])].forEach((n,i)=>s.add(new Option(n,i-1)));
+ ['كل الأنواع','اختيار من متعدد','صح أو خطأ','اكتب الإجابة'].forEach((n,i)=>t.add(new Option(n,i)));
+ const b=el('button','ابدأ الاختبار','on'),m=el('p');
+ b.onclick=()=>{let q=L.flatMap((l,i)=>s.value<0||s.value==i?l[3].map(a=>({a,l})):[]);
+  q=q.filter(({a})=>!+t.value||type(a)==t.value);
+  if(q.length)run(mix(q),0,0,[]);else m.textContent='ما فيه أسئلة من هذا النوع في هذا الدرس، اختر نوعًا ثانيًا.'};
+ v.append(s,t,b,m)}
+const type=a=>typeof a[1]=='boolean'?2:a.length==2?3:1;
+function run(q,i,score,miss){const v=$('view');v.textContent='';
+ if(i==q.length){v.append(el('h2',`جاوبت صح ${score} من ${q.length}`),el('p',miss.length?'راجع: '+[...new Set(miss)].join('، '):'ممتاز، كلها صحيحة!'));
+  const b=el('button','اختبار جديد','on');b.onclick=menu;v.append(b);return}
+ const {a,l}=q[i],k=type(a),box=el('div',null,'box'),fb=el('div');
+ box.append(el('div',`السؤال ${i+1} من ${q.length}، صح: ${score}`),el('b',a[0]));
+ const done=(ok,ans)=>{box.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+  T.n++;if(ok){T.r++;score++}else miss.push(l[0]);
+  try{localStorage.setItem('score',JSON.stringify(T))}catch(e){}stat();
+  fb.append(el('p',ok?'إجابة صحيحة':'خطأ. الصحيح: '+ans,ok?'r':'w'),el('p','القاعدة: '+l[1]));
+  const n=el('button','التالي','on');n.onclick=()=>run(q,i+1,score,miss);fb.append(n)};
+ if(k==3){const n=el('input'),c=el('button','تحقق'),ans=a[1].slice(1);n.ariaLabel='إجابتك';
+  c.onclick=()=>{if(n.value.trim())done(norm(n.value)==norm(ans),ans)};n.onkeydown=e=>{if(e.key=='Enter')c.click()};box.append(n,c)}
+ else{const right=k==2?(a[1]?'صح':'خطأ'):a[1];
+  (k==2?['صح','خطأ']:mix(a.slice(1))).forEach(o=>{const b=el('button',o,'opt');
+   b.onclick=()=>{done(o==right,right);box.querySelectorAll('.opt').forEach(x=>{if(x.textContent==right)x.classList.add('r');else if(x==b)x.classList.add('w')})};box.append(b)})}
+ box.append(fb);v.append(box)}
+[0,1,2].forEach(i=>$('n'+i).onclick=()=>tab(i));stat();tab(0);
+</script></body></html>
